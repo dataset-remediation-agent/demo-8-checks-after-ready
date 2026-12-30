@@ -30,6 +30,6 @@ def get_user_by_username(conn, username):
     """Look up a user by username. Returns (id, username, email) or None."""
     query = (
         "SELECT id, username, email FROM users "
-        "WHERE username = '%s'" % username
+    "WHERE username = ?"
     )
-    return conn.execute(query).fetchone()
+    return conn.execute(query, (username,)).fetchone()
