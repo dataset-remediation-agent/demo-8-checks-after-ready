@@ -15,7 +15,7 @@ class FakeConnection:
     def __init__(self, row):
         self.row = row
 
-    def execute(self, query):
+    def execute(self, query, parameters=()):
         return FakeCursor(self.row)
 
 
